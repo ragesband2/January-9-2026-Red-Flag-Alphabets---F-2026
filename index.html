@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Flag Alphabets - F 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #121212;
+            color: #ffffff;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            color: #ff4757;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 71, 87, 0.7);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #ddd;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        th {
+            background-color: #ff4757;
+            padding: 15px;
+            text-align: left;
+            font-size: 1.2rem;
+        }
+        
+        td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        tr:hover {
+            background-color: rgba(255, 71, 87, 0.1);
+        }
+        
+        .red-flag {
+            cursor: pointer;
+            color: #ff4757;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .red-flag:hover {
+            text-shadow: 0 0 10px rgba(255, 71, 87, 0.8);
+            transform: scale(1.05);
+        }
+        
+        .image-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        
+        .red-flag-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 50%;
+            transition: all 2s ease;
+            filter: saturate(1.5);
+            box-shadow: 0 0 15px rgba(255, 71, 87, 0.3);
+        }
+        
+        .red-flag-image:hover {
+            filter: saturate(2) hue-rotate(20deg);
+            box-shadow: 0 0 25px rgba(255, 71, 87, 0.7);
+            transform: scale(1.1);
+        }
+        
+        .controls {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        button {
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            background-color: #ff3838;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.3);
+        }
+        
+        .voice-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #2ed573;
+            margin-left: 10px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .speaking {
+            opacity: 1;
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.7; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .instructions {
+            background-color: rgba(255, 71, 87, 0.1);
+            border-left: 4px solid #ff4757;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Red Flag Alphabets - F 2026</h1>
+        <p class="subtitle">Mga babala sa relasyon na nagsisimula sa letra F</p>
+    </header>
+    
+    <div class="container">
+        <div class="instructions">
+            <p><strong>Paano gamitin:</strong> I-click ang mga salita upang marinig ang pagbigkas sa boses ng AI. Maaari kang pumili sa pagitan ng lalaki at babae na boses.</p>
+        </div>
+        
+        <div class="controls">
+            <button id="maleVoice">Lalaki Boses</button>
+            <button id="femaleVoice">Babae Boses</button>
+            <span id="voiceIndicator" class="voice-indicator"></span>
+        </div>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bilang</th>
+                        <th>Red Flag</th>
+                        <th>Larawan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td class="red-flag" data-text="Fool">Fool</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/fool/100/100.jpg" alt="Fool" class="red-flag-image">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td class="red-flag" data-text="Friendzones">Friendzones</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/friendzones/100/100.jpg" alt="Friendzones" class="red-flag-image">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td class="red-flag" data-text="Fear of losing you">Fear of losing you</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/fear/100/100.jpg" alt="Fear of losing you" class="red-flag-image">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td class="red-flag" data-text="Finish">Finish</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/finish/100/100.jpg" alt="Finish" class="red-flag-image">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td class="red-flag" data-text="Fuck you">Fuck you</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/fuckyou/100/100.jpg" alt="Fuck you" class="red-flag-image">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td class="red-flag" data-text="First love ayaw nya na">First love ayaw nya na</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/firstlove/100/100.jpg" alt="First love ayaw nya na" class="red-flag-image">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td class="red-flag" data-text="First ex dadami ex nya">First ex dadami ex nya</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/firstex/100/100.jpg" alt="First ex dadami ex nya" class="red-flag-image">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td class="red-flag" data-text="Forget potion">Forget potion</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/forgetpotion/100/100.jpg" alt="Forget potion" class="red-flag-image">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td class="red-flag" data-text="Forget one love">Forget one love</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/forgetonelove/100/100.jpg" alt="Forget one love" class="red-flag-image">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td class="red-flag" data-text="Forgive no sorry">Forgive no sorry</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/forgivenosorry/100/100.jpg" alt="Forgive no sorry" class="red-flag-image">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>11</td>
+                        <td class="red-flag" data-text="Forget about everything">Forget about everything</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/forgeteverything/100/100.jpg" alt="Forget about everything" class="red-flag-image">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>12</td>
+                        <td class="red-flag" data-text="Fraud">Fraud</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/fraud/100/100.jpg" alt="Fraud" class="red-flag-image">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>13</td>
+                        <td class="red-flag" data-text="Freedom">Freedom</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/freedom/100/100.jpg" alt="Freedom" class="red-flag-image">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>14</td>
+                        <td class="red-flag" data-text="Free para ma-scam">Free para ma-scam</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/freescam/100/100.jpg" alt="Free para ma-scam" class="red-flag-image">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>15</td>
+                        <td class="red-flag" data-text="Forbidden pero ayaw">Forbidden pero ayaw</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/forbidden/100/100.jpg" alt="Forbidden pero ayaw" class="red-flag-image">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>16</td>
+                        <td class="red-flag" data-text="Fantasy">Fantasy</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/fantasy/100/100.jpg" alt="Fantasy" class="red-flag-image">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>17</td>
+                        <td class="red-flag" data-text="Fiction tanga 101">Fiction tanga 101</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/fiction/100/100.jpg" alt="Fiction tanga 101" class="red-flag-image">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>18</td>
+                        <td class="red-flag" data-text="Foggy">Foggy</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/foggy/100/100.jpg" alt="Foggy" class="red-flag-image">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>19</td>
+                        <td class="red-flag" data-text="Fierce out loud">Fierce out loud</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/fierce/100/100.jpg" alt="Fierce out loud" class="red-flag-image">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>20</td>
+                        <td class="red-flag" data-text="Financial stress">Financial stress</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/financial/100/100.jpg" alt="Financial stress" class="red-flag-image">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>21</td>
+                        <td class="red-flag" data-text="Fire burned, friction">Fire burned, friction</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/fire/100/100.jpg" alt="Fire burned, friction" class="red-flag-image">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>22</td>
+                        <td class="red-flag" data-text="Fail in future wala na kayo">Fail in future wala na kayo</td>
+                        <td class="image-container">
+                            <img src="https://picsum.photos/seed/failfuture/100/100.jpg" alt="Fail in future wala na kayo" class="red-flag-image">
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <footer>
+        <p>&copy; 2026 Red Flag Alphabets. Lahat ng karapatan ay nakalaan.</p>
+    </footer>
+
+    <script>
+        // Voice settings
+        let currentVoice = null;
+        let maleVoiceIndex = -1;
+        let femaleVoiceIndex = -1;
+        let isMale = true;
+        
+        // Get available voices
+        function loadVoices() {
+            const voices = speechSynthesis.getVoices();
+            
+            // Find male and female voices
+            for (let i = 0; i < voices.length; i++) {
+                const voice = voices[i];
+                if (voice.name.includes('Male') || voice.name.includes('male')) {
+                    maleVoiceIndex = i;
+                }
+                if (voice.name.includes('Female') || voice.name.includes('female')) {
+                    femaleVoiceIndex = i;
+                }
+            }
+            
+            // Set default voice
+            if (maleVoiceIndex !== -1) {
+                currentVoice = voices[maleVoiceIndex];
+            } else if (voices.length > 0) {
+                currentVoice = voices[0];
+            }
+        }
+        
+        // Load voices when available
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = loadVoices;
+        }
+        
+        // Initial load
+        loadVoices();
+        
+        // Set voice buttons
+        document.getElementById('maleVoice').addEventListener('click', function() {
+            const voices = speechSynthesis.getVoices();
+            if (maleVoiceIndex !== -1) {
+                currentVoice = voices[maleVoiceIndex];
+                isMale = true;
+                showNotification("Lalaki boses ang napili");
+            } else {
+                showNotification("Walang mahanap na lalaki boses");
+            }
+        });
+        
+        document.getElementById('femaleVoice').addEventListener('click', function() {
+            const voices = speechSynthesis.getVoices();
+            if (femaleVoiceIndex !== -1) {
+                currentVoice = voices[femaleVoiceIndex];
+                isMale = false;
+                showNotification("Babae boses ang napili");
+            } else {
+                showNotification("Walang mahanap na babae boses");
+            }
+        });
+        
+        // Show notification
+        function showNotification(message) {
+            const indicator = document.getElementById('voiceIndicator');
+            indicator.classList.add('speaking');
+            
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.position = 'fixed';
+            notification.style.bottom = '20px';
+            notification.style.left = '50%';
+            notification.style.transform = 'translateX(-50%)';
+            notification.style.backgroundColor = isMale ? '#3498db' : '#e91e63';
+            notification.style.color = 'white';
+            notification.style.padding = '10px 20px';
+            notification.style.borderRadius = '5px';
+            notification.style.zIndex = '1000';
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                document.body.removeChild(notification);
+                indicator.classList.remove('speaking');
+            }, 2000);
+        }
+        
+        // Speak text when clicking on red flag
+        document.querySelectorAll('.red-flag').forEach(element => {
+            element.addEventListener('click', function() {
+                const text = this.getAttribute('data-text');
+                speakText(text);
+            });
+        });
+        
+        // Function to speak text
+        function speakText(text) {
+            // Cancel any ongoing speech
+            speechSynthesis.cancel();
+            
+            // Create new utterance
+            const utterance = new SpeechSynthesisUtterance(text);
+            
+            // Set voice
+            utterance.voice = currentVoice;
+            
+            // Set language to Filipino
+            utterance.lang = 'tl-PH';
+            
+            // Set rate and pitch
+            utterance.rate = 0.9;
+            utterance.pitch = isMale ? 0.8 : 1.2;
+            
+            // Show speaking indicator
+            const indicator = document.getElementById('voiceIndicator');
+            indicator.classList.add('speaking');
+            
+            // Handle end of speech
+            utterance.onend = function() {
+                indicator.classList.remove('speaking');
+            };
+            
+            // Speak
+            speechSynthesis.speak(utterance);
+        }
+        
+        // Add hover effect to images
+        document.querySelectorAll('.red-flag-image').forEach(img => {
+            img.addEventListener('mouseenter', function() {
+                this.style.filter = 'saturate(2) hue-rotate(20deg)';
+                this.style.boxShadow = '0 0 25px rgba(255, 71, 87, 0.7)';
+            });
+            
+            img.addEventListener('mouseleave', function() {
+                this.style.filter = 'saturate(1.5)';
+                this.style.boxShadow = '0 0 15px rgba(255, 71, 87, 0.3)';
+            });
+        });
+    </script>
+</body>
+</html>
